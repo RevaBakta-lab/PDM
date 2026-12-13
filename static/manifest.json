@@ -1,0 +1,10 @@
+{
+  "name": "Agenda Publikasi & Dokumentasi",
+  "short_name": "Agenda PubDok",
+  "description": "Kelola kalender hari raya, jadwal konten media sosial, liputan dokumentasi, dan pembagian tim.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#fafbfc",
+  "theme_color": "#0f172a",
+  "lang": "id"
+}

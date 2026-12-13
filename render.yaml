@@ -1,0 +1,14 @@
+services:
+  - type: web
+    name: agenda-publikasi-dokumentasi
+    runtime: python
+    buildCommand: ""
+    startCommand: python server.py
+    healthCheckPath: /health
+    envVars:
+      - key: DATABASE_PATH
+        value: /var/data/agenda.db
+    disk:
+      name: agenda-data
+      mountPath: /var/data
+      sizeGB: 1

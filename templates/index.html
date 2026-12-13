@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0f172a">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <title>Agenda Publikasi &amp; Dokumentasi</title>
+  <link rel="manifest" href="/static/manifest.json">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+  <div class="top-strip" id="strip">
+    <span>Kalender konten 2027 mengacu SKB 3 Menteri · Data tersimpan di database SQLite</span>
+    <button type="button" class="top-strip__close" id="close-strip" aria-label="Tutup info">×</button>
+  </div>
+
+  <header class="topnav">
+    <div class="brand">
+      <span class="brand__mark" aria-hidden="true">✦</span>
+      <span>Publikasi &amp; Dokumentasi</span>
+    </div>
+    <div class="nav-actions">
+      <button type="button" class="pill pill--outline" id="btn-reset">Agenda mendatang</button>
+      <button type="button" class="pill pill--teal" id="btn-new">+ Tambah tugas</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero__copy">
+        <h1>Agenda Publikasi &amp; Dokumentasi</h1>
+        <p>Kelola kalender hari raya, jadwal konten media sosial, liputan dokumentasi, dan pembagian tim dalam satu ruang kerja yang rapi.</p>
+        <div class="hero__cta">
+          <button type="button" class="pill pill--teal" id="hero-add">Buat agenda baru</button>
+          <a href="#list" class="pill pill--outline">Lihat daftar tugas</a>
+        </div>
+      </div>
+      <div class="collage" aria-hidden="true">
+        <div class="tile tile--1">📣</div>
+        <div class="tile tile--2">✨</div>
+        <div class="tile tile--3">📷</div>
+        <div class="tile tile--4">🎨</div>
+        <div class="tile tile--5">🔴</div>
+        <div class="tile tile--6">🗓️</div>
+        <div class="tile tile--7">🎬</div>
+      </div>
+    </section>
+
+    <section class="toolbar" aria-label="Filter dan ringkasan">
+      <div class="filters">
+        <input id="fq" type="search" placeholder="Cari agenda, PIC, atau catatan..." aria-label="Cari agenda">
+        <select id="fb" aria-label="Bulan"></select>
+        <select id="fk" aria-label="Kategori">
+          <option value="">Semua kategori</option>
+          <option>Hari raya</option>
+          <option>Peringatan</option>
+          <option>Konten sosmed</option>
+          <option>Dokumentasi mingguan</option>
+          <option>Live report</option>
+          <option>Publikasi</option>
+          <option>Dokumentasi</option>
+          <option>Agenda UKM</option>
+        </select>
+        <select id="fs" aria-label="Status">
+          <option value="">Semua status</option>
+        </select>
+      </div>
+      <div class="summary-row">
+        <div class="mut" id="ringkas">Memuat data...</div>
+        <div class="progress" aria-label="Progres penyelesaian">
+          <div class="progress__track">
+            <div class="progress__fill" id="prog-fill"></div>
+          </div>
+          <span class="mut" id="prog-pct">0%</span>
+        </div>
+      </div>
+    </section>
+
+    <details class="add-box" id="add-panel">
+      <summary>➕ Tambah tugas atau agenda baru</summary>
+      <div class="add-grid">
+        <div class="field field--name">
+          <label for="nn">Nama tugas / acara</label>
+          <input id="nn" placeholder="Contoh: Liputan Rapat Kerja">
+        </div>
+        <div class="field">
+          <label for="nk">Kategori</label>
+          <select id="nk">
+            <option>Konten sosmed</option>
+            <option>Dokumentasi mingguan</option>
+            <option>Live report</option>
+            <option>Publikasi</option>
+            <option>Dokumentasi</option>
+            <option>Agenda UKM</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="nt">Tanggal / tenggat</label>
+          <input id="nt" type="date">
+        </div>
+        <div class="field">
+          <label for="nu">Ulang mingguan</label>
+          <input id="nu" type="number" min="1" max="52" placeholder="1×">
+        </div>
+        <button type="button" class="pill pill--teal" id="add">Tambah</button>
+      </div>
+    </details>
+
+    <div id="list"></div>
+
+    <p class="mut footnote">
+      Tanggal Idulfitri dan Iduladha menunggu penetapan Menteri Agama. Cek kembali hari raya Bali pada kalender Bali. Data tersimpan di database lokal <code>agenda.db</code>.
+    </p>
+  </main>
+
+  <nav class="mobile-nav" aria-label="Navigasi mobile">
+    <a href="#list" class="mobile-nav__item">
+      <span aria-hidden="true">📋</span>
+      <span>Agenda</span>
+    </a>
+    <button type="button" class="mobile-nav__item" id="mob-search">
+      <span aria-hidden="true">🔍</span>
+      <span>Filter</span>
+    </button>
+    <button type="button" class="mobile-nav__item mobile-nav__item--primary" id="mob-add">
+      <span aria-hidden="true">＋</span>
+      <span>Tambah</span>
+    </button>
+    <button type="button" class="mobile-nav__item" id="mob-reset">
+      <span aria-hidden="true">🗓️</span>
+      <span>Mendatang</span>
+    </button>
+  </nav>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
